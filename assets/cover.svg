@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" font-family="Menlo, 'SF Mono', 'DejaVu Sans Mono', monospace">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d1117"/>
+      <stop offset="1" stop-color="#161b22"/>
+    </linearGradient>
+  </defs>
+
+  <!-- background -->
+  <rect width="1000" height="420" fill="url(#bg)"/>
+  <rect width="1000" height="420" fill="none" stroke="#30363d" stroke-width="2"/>
+
+  <!-- faint grid -->
+  <g stroke="#21262d" stroke-width="1">
+    <line x1="0" y1="105" x2="1000" y2="105"/>
+    <line x1="0" y1="315" x2="1000" y2="315"/>
+    <line x1="500" y1="0" x2="500" y2="420"/>
+  </g>
+
+  <!-- the unreadable lockfile churn you actually get from git (faint background noise) -->
+  <g fill="#1d232c" font-size="12.5">
+    <text x="548" y="118">"node_modules/chalk": {</text>
+    <text x="566" y="136">"version": "5.3.0",</text>
+    <text x="566" y="154">"resolved": "https://registry.npmjs.org/chalk/-/chalk-5.3.0.tgz",</text>
+    <text x="566" y="172">"integrity": "sha512-dLitG79d+GV1Nb/VYcCDFivJeK1hiukt9Qj",</text>
+    <text x="548" y="190">},</text>
+    <text x="548" y="208">"node_modules/picocolors": {</text>
+    <text x="566" y="226">"version": "1.0.1",</text>
+    <text x="566" y="244">"resolved": "https://registry.npmjs.org/picocolors/-/",</text>
+    <text x="566" y="262">"integrity": "sha512-anP1Z8qwhkbmu7MFP5iTt+wQKXgwzf7zT",</text>
+    <text x="548" y="280">},</text>
+    <text x="566" y="298">"dev": true, "optional": false, "peer": false</text>
+  </g>
+
+  <!-- terminal dots -->
+  <g>
+    <circle cx="936" cy="34" r="6" fill="#f85149"/>
+    <circle cx="958" cy="34" r="6" fill="#d29922"/>
+    <circle cx="980" cy="34" r="6" fill="#3fb950"/>
+  </g>
+
+  <!-- wordmark -->
+  <text x="60" y="118" font-size="64" font-weight="700" letter-spacing="-1">
+    <tspan fill="#58a6ff">lock</tspan><tspan fill="#3fb950">sift</tspan>
+  </text>
+  <text x="62" y="156" font-size="20" fill="#8b949e">what a lockfile change actually did to your dependencies</text>
+
+  <!-- clean output card: signal pulled out of the noise -->
+  <g>
+    <rect x="56" y="188" width="470" height="170" rx="10" fill="#0b0f14" stroke="#30363d" stroke-width="1.5"/>
+    <text x="78" y="218" font-size="15" fill="#6e7681">$ locksift package-lock.json <tspan fill="#58a6ff">--git</tspan></text>
+    <text x="78" y="252" font-size="17" fill="#3fb950" font-weight="700">+ picocolors@1.0.1</text>
+    <text x="300" y="252" font-size="13" fill="#6e7681">new in tree</text>
+    <text x="78" y="280" font-size="17" fill="#f85149" font-weight="700">- request@2.88.2</text>
+    <text x="78" y="308" font-size="17" fill="#d29922" font-weight="700">~ chalk  4.1.2 → 5.3.0 <tspan fill="#f0883e">[major]</tspan></text>
+    <text x="78" y="340" font-size="15"><tspan fill="#3fb950">+1</tspan>  <tspan fill="#f85149">-1</tspan>  <tspan fill="#d29922">~3</tspan>   <tspan fill="#6e7681">(2 major, 1 downgrade)</tspan></text>
+  </g>
+
+  <!-- install hint -->
+  <text x="60" y="392" font-size="17" fill="#58a6ff">$ npx locksift <tspan fill="#6e7681">·</tspan> pip install locksift <tspan fill="#6e7681">· zero deps, no account</tspan></text>
+</svg>
